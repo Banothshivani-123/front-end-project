@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz Platform</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px #ccc;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .question {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .options label {<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz Platform</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px #ccc;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .question {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            margin: 5px 0;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: red;
+            text-align: right;
+        }
+
+        #leaderboard {
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, td, th {
+            border: 1px solid black;
+        }
+
+        td, th {
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Online Quiz Platform</h2>
+    <div id="timer">Time Left: 30s</div>
+
+    <div id="quizContainer"></div>
+
+    <button onclick="submitQuiz()">Submit Quiz</button>
+
+    <h3 id="score"></h3>
+
+    <div id="leaderboard">
+        <h3>Leaderboard</h3>
+        <table>
+            <thead>
+                <tr><th>Name</th><th>Score</th></tr>
+            </thead>
+            <tbody id="leaderboardData"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+        const questions = [
+        {
+            question: "1. HTML stands for?",
+            options: ["Hyper Text Makeup Language", "Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Making Language"],
+            answer: 1
+        },
+        {
+            question: "2. Which language is used for styling?",
+            options: ["HTML", "Python", "CSS", "SQL"],
+            answer: 2
+        },
+        {
+            question: "3. Which language runs in the browser?",
+            options: ["C++", "JavaScript", "Java", "PHP"],
+            answer: 1
+        }
+    ];
+
+    let userAnswers = [];
+    let timeLeft = 30;
+    let timer;
+    function loadQuiz() {
+        let quizHTML = "";
+
+        questions.forEach((q, index) => {
+            quizHTML += `
+                <div class='question'>${q.question}</div>
+                <div class='options'>
+                    ${q.options.map((opt, i) => `
+                        <label>
+                            <input type="radio" name="q${index}" value="${i}"> ${opt}
+                        </label>
+                    `).join("")}
+                </div>
+                <br>
+            `;
+        });
+
+        document.getElementById("quizContainer").innerHTML = quizHTML;
+    }
+
+        function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById("timer").innerText = "Time Left: " + timeLeft + "s";
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                alert("Time Over! Auto submitting...");
+                submitQuiz();
+            }
+        }, 1000);
+    }
+
+       function submitQuiz() {
+        clearInterval(timer);
+
+        let score = 0;
+
+        questions.forEach((q, index) => {
+            let selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected && parseInt(selected.value) === q.answer) {
+                score++;
+            }
+        });
+
+        document.getElementById("score").innerText = "Your Score: " + score + "/" + questions.length;
+
+        let name = prompt("Enter your name for the leaderboard:");
+        saveToLeaderboard(name, score);
+    }
+
+        function saveToLeaderboard(name, score) {
+        let data = JSON.parse(localStorage.getItem("leaderboard") || "[]");
+
+        data.push({ name, score });
+
+        data.sort((a, b) => b.score - a.score); // Sort high → low
+
+        localStorage.setItem("leaderboard", JSON.stringify(data));
+
+        displayLeaderboard();
+    }
+
+    function displayLeaderboard() {
+        let data = JSON.parse(localStorage.getItem("leaderboard") || "[]");
+        let html = "";
+
+        data.forEach(row => {
+            html += `<tr><td>${row.name}</td><td>${row.score}</td></tr>`;
+        });
+
+        document.getElementById("leaderboardData").innerHTML = html;
+    }
+
+        loadQuiz();
+    startTimer();
+    displayLeaderboard();
+</script>
+
+</body>
+</html>
+
+            display: block;
+            margin: 5px 0;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: red;
+            text-align: right;
+        }
+
+        #leaderboard {
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, td, th {
+            border: 1px solid black;
+        }
+
+        td, th {
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Online Quiz Platform</h2>
+    <div id="timer">Time Left: 30s</div>
+
+    <div id="quizContainer"></div>
+
+    <button onclick="submitQuiz()">Submit Quiz</button>
+
+    <h3 id="score"></h3>
+
+    <div id="leaderboard">
+        <h3>Leaderboard</h3>
+        <table>
+            <thead>
+                <tr><th>Name</th><th>Score</th></tr>
+            </thead>
+            <tbody id="leaderboardData"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+       const questions = [
+        {
+            question: "1. HTML stands for?",
+            options: ["Hyper Text Makeup Language", "Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Making Language"],
+            answer: 1
+        },
+        {
+            question: "2. Which language is used for styling?",
+            options: ["HTML", "Python", "CSS", "SQL"],
+            answer: 2
+        },
+        {
+            question: "3. Which language runs in the browser?",
+            options: ["C++", "JavaScript", "Java", "PHP"],
+            answer: 1
+        }
+    ];
+
+    let userAnswers = [];
+    let timeLeft = 30;
+    let timer;
+
+        function loadQuiz() {
+        let quizHTML = "";
+
+        questions.forEach((q, index) => {
+            quizHTML += `
+                <div class='question'>${q.question}</div>
+                <div class='options'>
+                    ${q.options.map((opt, i) => `
+                        <label>
+                            <input type="radio" name="q${index}" value="${i}"> ${opt}
+                        </label>
+                    `).join("")}
+                </div>
+                <br>
+            `;
+        });
+
+        document.getElementById("quizContainer").innerHTML = quizHTML;
+    }
+
+        function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById("timer").innerText = "Time Left: " + timeLeft + "s";
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                alert("Time Over! Auto submitting...");
+                submitQuiz();
+            }
+        }, 1000);
+    }
+
+        function submitQuiz() {
+        clearInterval(timer);
+
+        let score = 0;
+
+        questions.forEach((q, index) => {
+            let selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected && parseInt(selected.value) === q.answer) {
+                score++;
+            }
+        });
+
+        document.getElementById("score").innerText = "Your Score: " + score + "/" + questions.length;
+
+        let name = prompt("Enter your name for the leaderboard:");
+        saveToLeaderboard(name, score);
+    }
+
+        function saveToLeaderboard(name, score) {
+        let data = JSON.parse(localStorage.getItem("leaderboard") || "[]");
+
+        data.push({ name, score });
+
+        data.sort((a, b) => b.score - a.score); // Sort high → low
+
+        localStorage.setItem("leaderboard", JSON.stringify(data));
+
+        displayLeaderboard();
+    }
+
+    function displayLeaderboard() {
+        let data = JSON.parse(localStorage.getItem("leaderboard") || "[]");
+        let html = "";
+
+        data.forEach(row => {
+            html += `<tr><td>${row.name}</td><td>${row.score}</td></tr>`;
+        });
+
+        document.getElementById("leaderboardData").innerHTML = html;
+    }
+
+       loadQuiz();
+    startTimer();
+    displayLeaderboard();
+</script>
+
+</body>
+</html>
